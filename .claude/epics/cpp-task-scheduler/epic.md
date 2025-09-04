@@ -4,7 +4,7 @@ status: backlog
 created: 2025-09-04T04:54:26Z
 progress: 0%
 prd: .claude/prds/cpp-task-scheduler.md
-github: [Will be updated when synced to GitHub]
+github: https://github.com/mt21625457/libtask/issues/1
 ---
 
 # Epic: cpp-task-scheduler
@@ -79,20 +79,19 @@ High-level task categories that will be created:
 
 ## Tasks Created
 
-- [ ] 001.md - Core Scheduler Implementation (parallel: true)
-- [ ] 002.md - Error Handling Framework (parallel: true)
-- [ ] 003.md - Task Context System (parallel: true)
-- [ ] 004.md - Task Handle System (parallel: true, depends: 001,002)
-- [ ] 005.md - Global Registry (parallel: true, depends: 001,002)
-- [ ] 006.md - Performance Monitoring (parallel: true, depends: 001)
-- [ ] 007.md - Integration Testing (parallel: false, depends: 001,002,004,005)
-- [ ] 008.md - Documentation & Examples (parallel: false, depends: all previous)
+- [ ] #2 - Core Scheduler Implementation (parallel: true)
+- [ ] #3 - Error Handling Framework (parallel: true)
+- [ ] #4 - Task Context System (parallel: true)
+- [ ] #5 - Task Handle System (parallel: true)
+- [ ] #6 - Global Registry (parallel: true)
+- [ ] #7 - Performance Monitoring (parallel: true)
+- [ ] #8 - Integration Testing (parallel: false)
+- [ ] #9 - Documentation & Examples (parallel: false)
 
 Total tasks: 8
 Parallel tasks: 6
 Sequential tasks: 2
 Estimated total effort: 94-140 hours
-
 ## Estimated Effort
 
 - **Overall timeline**: 4-6 months for complete implementation
