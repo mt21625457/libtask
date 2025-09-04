@@ -1,0 +1,28 @@
+CMAKE_MINIMUM_REQUIRED(VERSION 3.10)
+
+PROJECT(context_test)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Use system includes for ASIO if available, otherwise use bundled version  
+find_path(ASIO_INCLUDE_DIR asio.hpp)
+if(ASIO_INCLUDE_DIR)
+    message(STATUS "Using system ASIO at: ${ASIO_INCLUDE_DIR}")
+    include_directories(${ASIO_INCLUDE_DIR})
+else()
+    message(STATUS "Using bundled ASIO")
+    include_directories(../include/asio)
+endif()
+
+include_directories(../include)
+
+find_package(Threads REQUIRED)
+
+# Test context compilation only
+ADD_EXECUTABLE(test_context_only test_context_only.cpp)
+TARGET_LINK_LIBRARIES(test_context_only Threads::Threads)
+set_target_properties(test_context_only PROPERTIES
+    CXX_STANDARD 20
+    CXX_STANDARD_REQUIRED ON
+)

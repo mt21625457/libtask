@@ -1,4 +1,4 @@
-CMAKE_MINIMUM_REQUIRED(VERSION 3.1)
+CMAKE_MINIMUM_REQUIRED(VERSION 3.5)
 
 PROJECT(example)
 
@@ -376,6 +376,42 @@ include_directories(
 link_directories(
 	${MLIBS_PREFIX_PATH}/lib
 )
+
+# Add scheduler test executable
+ADD_EXECUTABLE(scheduler_test scheduler_test.cpp)
+TARGET_INCLUDE_DIRECTORIES(scheduler_test
+    PUBLIC ${Boost_INCLUDE_DIRS}
+    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../include
+)
+TARGET_LINK_LIBRARIES(scheduler_test
+    PUBLIC ${Boost_LIBRARIES}
+    PUBLIC pthread
+)
+SET_PROPERTY(TARGET scheduler_test PROPERTY COMPILE_OPTIONS -std=c++20)
+
+# Add error handling test executable
+ADD_EXECUTABLE(error_handling_test error_handling_test.cpp)
+TARGET_INCLUDE_DIRECTORIES(error_handling_test
+    PUBLIC ${Boost_INCLUDE_DIRS}
+    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../include
+)
+TARGET_LINK_LIBRARIES(error_handling_test
+    PUBLIC ${Boost_LIBRARIES}
+    PUBLIC pthread
+)
+SET_PROPERTY(TARGET error_handling_test PROPERTY COMPILE_OPTIONS -std=c++20)
+
+# Add context test executable
+ADD_EXECUTABLE(context_test context_test.cpp)
+TARGET_INCLUDE_DIRECTORIES(context_test
+    PUBLIC ${Boost_INCLUDE_DIRS}
+    PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../include
+)
+TARGET_LINK_LIBRARIES(context_test
+    PUBLIC ${Boost_LIBRARIES}
+    PUBLIC pthread
+)
+SET_PROPERTY(TARGET context_test PROPERTY COMPILE_OPTIONS -std=c++20)
 
 ADD_EXECUTABLE(${BUILD_TARGET} ${DESSTORAGE_SRC})
 
